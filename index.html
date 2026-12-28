@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz dia 28, Letícia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: emocionado, íntimo, uma noite só dos dois
+   IDEA: uma noite de comemoração: céu estrelado, vela, carta e fogos
+   PICTURE: o número de meses se formando com corações no céu
+   COLOUR and TYPE: noite ameixa profunda, rosa vivo, dourado de vela; Caveat manuscrita + DM Sans
+   LAYOUT: uma coluna central, cada momento ocupa a tela e se revela ao rolar */
+:root{color-scheme:dark;--bg:#1a0618;--bg2:#2e0b2a;--ink:#ffeef4;--rose:#ff4f7e;--pink:#ff9bb8;--gold:#ffcf6b;--card:rgba(255,255,255,.06);--line:rgba(255,190,210,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%) fixed;color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hand{font-family:Caveat,cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,6.5vw,56px);color:var(--pink)}
+.band{position:relative;z-index:2;padding:clamp(56px,9vw,110px) max(5vw,16px);max-width:900px;margin:auto;text-align:center}
+.sub{opacity:.8;margin:10px 0 0}
+button{font:600 16px "DM Sans",sans-serif;min-height:44px;padding:10px 24px;border-radius:999px;border:0;cursor:pointer;color:#fff}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{background:var(--rose);box-shadow:0 6px 0 #b01f4d,0 0 30px rgba(255,79,126,.45)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b01f4d}
+.rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1s,transform 1s cubic-bezier(.2,.9,.3,1.15),filter 1s}
+.rv.on{opacity:1;transform:none;filter:none}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:40}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+#gate{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:var(--bg);text-align:center;padding:24px;transition:opacity 1.2s}
+#gate.out{opacity:0;pointer-events:none}
+#gate p{font:700 clamp(30px,6vw,46px)/1.1 Caveat,cursive;color:var(--pink);margin:0}
+#gate .h{width:90px;height:90px;cursor:pointer;animation:beat 1.2s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,79,126,.8));background:none;padding:0}
+#gate small{opacity:.6}
+@keyframes beat{15%,45%{transform:scale(1.15)}30%{transform:scale(.96)}}
+</style>
+<div id="gate">
+  <p>Lê, tenho uma coisa pra você</p>
+  <button class="h" id="go" aria-label="Começar"><svg viewBox="0 0 24 24" width="90" height="90"><path fill="#ff4f7e" d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.3 1 5 3 1.7-2 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
+  <small>toca no coração</small>
+</div>
+
+<style>
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:40px}
+#hero .t1{font:700 clamp(28px,5vw,40px) Caveat,cursive;color:var(--gold);margin:0;min-height:1.2em}
+#num{position:relative;width:min(92vw,620px);height:clamp(220px,46vw,330px)}
+#num canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero h1{font-size:clamp(46px,9vw,84px);color:var(--ink);opacity:0;transform:scale(.8);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,1.4,.4,1)}
+#hero h1.on{opacity:1;transform:none}
+#hero h1 em{font-style:normal;color:var(--rose);text-shadow:0 0 30px rgba(255,79,126,.6)}
+.down{font-size:30px;color:var(--pink);animation:bounce 1.4s infinite;opacity:0;transition:opacity 1s}
+.down.on{opacity:1}
+@keyframes bounce{50%{transform:translateY(10px)}}
+</style>
+<section id="hero" class="band">
+  <p class="t1" id="t1"></p>
+  <div id="num"><canvas id="numc"></canvas></div>
+  <h1 id="h1">meses de <em>nós dois</em></h1>
+  <div class="down" id="down" aria-hidden="true">↓</div>
+</section>
+
+<style>
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px auto 0;max-width:640px}
+.clock div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 6px;backdrop-filter:blur(6px)}
+.clock b{display:block;font:700 clamp(34px,8vw,58px)/1 Caveat,cursive;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,207,107,.4)}
+.clock span{font-size:14px;opacity:.8}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.facts span{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:15px;white-space:nowrap}
+</style>
+<section id="tempo" class="band">
+  <h2 class="rv">Desde 28 de março de 2023</h2>
+  <p class="sub rv">O relógio que eu mais gosto de ver passar.</p>
+  <div class="clock rv">
+    <div><b id="cd">0</b><span>dias</span></div>
+    <div><b id="ch">00</b><span>horas</span></div>
+    <div><b id="cm">00</b><span>minutos</span></div>
+    <div><b id="cs">00</b><span>segundos</span></div>
+  </div>
+  <div class="facts rv" id="facts"></div>
+</section>
+
+<style>
+.road{position:relative;margin-top:44px;text-align:left;padding-left:44px}
+.road::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:3px;border-radius:3px;background:linear-gradient(var(--rose),var(--gold))}
+.road .fillr{position:absolute;left:14px;top:0;width:3px;height:0;background:#fff;box-shadow:0 0 12px #fff;border-radius:3px}
+.st{position:relative;margin-bottom:42px}
+.st::before{content:"♥";position:absolute;left:-41px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--rose);display:grid;place-items:center;color:var(--rose);font-size:14px;line-height:24px;text-align:center}
+.st.on::before{background:var(--rose);color:#fff;box-shadow:0 0 18px var(--rose)}
+.st small{color:var(--gold);font-weight:700;font-size:14px}
+.st h3{font:700 clamp(30px,4.6vw,38px)/1.1 Caveat,cursive;color:var(--pink);margin:2px 0 6px}
+.st p{margin:0;opacity:.9}
+</style>
+<section id="caminho" class="band">
+  <h2 class="rv">O nosso caminho até aqui</h2>
+  <div class="road" id="road"><div class="fillr" id="fillr"></div>
+    <div class="st rv"><small>28 de março de 2023</small><h3>O começo de tudo</h3><p>O dia em que você virou minha namorada. Eu nem imaginava o quanto a minha vida ia mudar a partir dali.</p></div>
+    <div class="st rv"><small>Quando a saudade apertava</small><h3>Quase não dava pra gente se ver</h3><p>Teve época em que se encontrar era difícil. Mas a gente nunca deixou isso apagar nada.</p></div>
+    <div class="st rv"><small>Um jeito só nosso</small><h3>O curso pra ficar junto</h3><p>Entrar num curso inteiro só pra ter mais tempo do seu lado. Até hoje eu acho isso uma das coisas mais lindas que a gente fez.</p></div>
+    <div class="st rv"><small>Coração acelerado</small><h3>As madrugadas escondidas</h3><p>Fugir de madrugada só pra ficar mais um pouquinho com você. A cidade dormindo e a gente acordado.</p></div>
+    <div class="st rv"><small>Um dia que eu nunca esqueço</small><h3>O primeiro buquê</h3><p>Ver você com aquelas flores nas mãos foi uma das coisas mais bonitas que eu já vi.</p></div>
+    <div class="st rv"><small>Hoje, 28 de dezembro de 2026</small><h3 id="hoje">45 meses</h3><p>E eu continuo escolhendo você, todo dia, de novo.</p></div>
+  </div>
+</section>
+
+<style>
+.paper{background:#fff7fa;color:#3a0a1f;border-radius:14px;padding:clamp(24px,5vw,48px);text-align:left;box-shadow:0 0 60px rgba(255,79,126,.25),0 20px 40px rgba(0,0,0,.4);background-image:repeating-linear-gradient(transparent 0 37px,#ffd6e2 37px 38px);margin-top:28px;transform:rotate(-.5deg);min-height:380px}
+#letter{font:500 clamp(22px,3.6vw,27px)/38px Caveat,cursive;white-space:pre-wrap;margin:0}
+#letter .cur{display:inline-block;width:2px;height:26px;background:#ff4f7e;vertical-align:-4px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#skip{margin-top:18px;background:transparent;border:1px solid var(--line);font-size:14px}
+</style>
+<section id="carta" class="band">
+  <h2 class="rv">Uma carta que eu escrevi pra você</h2>
+  <div class="paper rv" id="paper"><p id="letter" aria-live="polite"></p></div>
+  <button id="skip">Mostrar tudo de uma vez</button>
+</section>
+
+<style>
+.scr{position:relative;width:min(100%,460px);aspect-ratio:16/10;margin:28px auto 0;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#ff6f95,#c9285a);display:grid;place-items:center;padding:20px;box-shadow:0 0 40px rgba(255,79,126,.35)}
+.scr p{font:700 clamp(28px,6vw,40px)/1.1 Caveat,cursive;margin:0;color:#fff}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+</style>
+<section id="raspa" class="band">
+  <h2 class="rv">Raspadinha do amor</h2>
+  <p class="sub rv">Passa o dedo pra descobrir o prêmio.</p>
+  <div class="scr rv"><p>Você ganhou:<br>eu, pra sempre ♥</p><canvas id="scc"></canvas></div>
+</section>
+
+<style>
+.cake{position:relative;width:220px;height:240px;margin:36px auto 10px;cursor:pointer}
+.cake .l1,.cake .l2{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.cake .l1{bottom:0;width:220px;height:90px;background:linear-gradient(#ff8fb0,#e83a6c)}
+.cake .l2{bottom:84px;width:160px;height:70px;background:linear-gradient(#ffd6e2,#ff9bb8)}
+.cake .drip{position:absolute;left:50%;transform:translateX(-50%);bottom:136px;width:166px;height:22px;background:#fff7fa;border-radius:12px 12px 20px 20px}
+.cake .c{position:absolute;left:50%;bottom:152px;width:14px;height:52px;margin-left:-7px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,#ff4f7e 6px 12px)}
+.cake .flame{position:absolute;left:50%;bottom:202px;width:20px;height:32px;margin-left:-10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 10%,var(--gold) 40%,#ff7b2e 75%);box-shadow:0 0 30px 10px rgba(255,207,107,.5);animation:flick .15s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes flick{to{transform:scaleY(1.1) skewX(3deg)}}
+.cake.off .flame{opacity:0;transform:scale(0);transition:.4s;animation:none}
+.smoke{position:absolute;left:50%;bottom:205px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(255,255,255,.4);opacity:0}
+.cake.off .smoke{animation:smk 2s ease-out forwards}
+@keyframes smk{0%{opacity:.7}100%{opacity:0;transform:translate(10px,-90px) scale(5)}}
+#wish{min-height:1.4em;font:700 clamp(28px,5vw,38px) Caveat,cursive;color:var(--gold)}
+</style>
+<section id="vela" class="band">
+  <h2 class="rv">Faz um pedido</h2>
+  <p class="sub rv">Fecha os olhos, pensa na gente e toca na vela pra soprar.</p>
+  <div class="cake rv" id="cake" role="button" tabindex="0" aria-label="Soprar a vela">
+    <div class="l1"></div><div class="l2"></div><div class="drip"></div><div class="c"></div><div class="flame"></div><div class="smoke"></div>
+  </div>
+  <p id="wish"></p>
+</section>
+
+<style>
+#fim{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#fim .big{font:700 clamp(54px,12vw,110px)/1 Caveat,cursive;color:var(--rose);text-shadow:0 0 40px rgba(255,79,126,.6)}
+#fim small{display:block;opacity:.7;margin-top:10px}
+</style>
+<section id="fim" class="band">
+  <p class="big rv" id="big">Feliz 45 meses, meu amor</p>
+  <p class="rv" style="font:700 clamp(26px,4vw,32px) Caveat,cursive;margin:0">Que venham muitos e muitos dias 28 do seu lado.</p>
+  <button class="btn rv" id="fogos">Soltar fogos 🎆</button>
+  <small>Com todo meu amor, André ♥</small>
+</section>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const start=new Date(2023,2,28);
+const now=new Date();
+let months=(now.getFullYear()-2023)*12+(now.getMonth()-2);if(now.getDate()<28)months--;
+const yrs=Math.floor(months/12),rem=months%12;
+$('hoje').textContent=months+' meses';
+$('big').textContent=`Feliz ${months} meses, meu amor`;
+document.title=`Feliz ${months} meses, Letícia`;
+
+/* céu estrelado + estrelas cadentes */
+const sky=$('sky'),sx=sky.getContext('2d');let W,H,stars=[],shoot=[];
+const dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;for(const c of[sky,$('fx')]){c.width=W*dpr;c.height=H*dpr;c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}stars=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6}))}
+size();addEventListener('resize',size);
+function drawSky(t){sx.clearRect(0,0,W,H);for(const s of stars){sx.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}
+if(Math.random()<.008)shoot.push({x:Math.random()*W*.8,y:Math.random()*H*.4,l:0});
+sx.globalAlpha=1;for(const s of shoot){s.l+=9;const g=sx.createLinearGradient(s.x+s.l,s.y+s.l*.5,s.x+s.l-90,s.y+s.l*.5-45);g.addColorStop(0,'#fff');g.addColorStop(1,'transparent');sx.strokeStyle=g;sx.lineWidth=2;sx.beginPath();sx.moveTo(s.x+s.l,s.y+s.l*.5);sx.lineTo(s.x+s.l-90,s.y+s.l*.5-45);sx.stroke()}
+shoot=shoot.filter(s=>s.l<400)}
+
+/* fogos, confete e corações */
+const fx=$('fx'),fc=fx.getContext('2d');let parts=[];
+const cols=['#ff4f7e','#ff9bb8','#ffcf6b','#ffffff','#ff7bd5'];
+function burst(x,y,n=70,kind='spark'){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=kind==='conf'?3+Math.random()*7:1.5+Math.random()*5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(kind==='conf'?4:0),life:1,c:cols[i%cols.length],k:kind,r:Math.random()*6.28,s:kind==='heart'?10+Math.random()*10:3})}}
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
+function firework(){if(reduce)return;const x=W*(.15+Math.random()*.7),ty=H*(.15+Math.random()*.35);parts.push({x,y:H,vx:0,vy:-(H-ty)/38,life:1,c:'#ffcf6b',k:'rocket',ty,s:3})}
+function drawFx(){fc.clearRect(0,0,W,H);for(const p of parts){if(p.k==='rocket'){p.y+=p.vy;fc.fillStyle=p.c;fc.globalAlpha=1;fc.fillRect(p.x-1.5,p.y,3,10);if(p.y<=p.ty){p.life=0;burst(p.x,p.y,90,Math.random()<.4?'heart':'spark')}continue}
+p.x+=p.vx;p.y+=p.vy;p.vy+=p.k==='conf'?.15:.06;p.vx*=.985;p.life-=p.k==='conf'?.006:.012;p.r+=.1;fc.globalAlpha=Math.max(0,p.life);fc.fillStyle=p.c;
+if(p.k==='heart')heartPath(fc,p.x,p.y,p.s*Math.max(.3,p.life));else if(p.k==='conf'){fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillRect(-4,-2,8,4);fc.restore()}else{fc.beginPath();fc.arc(p.x,p.y,2.2,0,7);fc.fill()}}
+parts=parts.filter(p=>p.life>0&&p.y<H+40)}
+function loop(t){drawSky(t);drawFx();drawNum(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button,canvas#scc,.cake'))return;if(!reduce)burst(e.clientX,e.clientY,10,'heart')});
+
+/* número formado por corações */
+const nc=$('numc'),nx=nc.getContext('2d');let dots=[],numOn=false;
+function setupNum(){const r=nc.getBoundingClientRect(),w=r.width,h=r.height;nc.width=w*dpr;nc.height=h*dpr;nx.setTransform(dpr,0,0,dpr,0,0);
+const o=document.createElement('canvas');o.width=w;o.height=h;const oc=o.getContext('2d');oc.fillStyle='#000';oc.textAlign='center';oc.textBaseline='middle';oc.font=`700 ${h*1.05}px Caveat, cursive`;oc.fillText(months,w/2,h*.55);
+const d=oc.getImageData(0,0,w,h).data,step=Math.max(5,Math.round(w/95)),pts=[];for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step)if(d[(y*w+x)*4+3]>128)pts.push([x,y]);
+dots=pts.map(([x,y])=>({tx:x,ty:y,x:Math.random()*w,y:h+Math.random()*h,s:step*1.3,d:Math.random()*.6,c:cols[Math.floor(Math.random()*3)]}))}
+function drawNum(t){if(!numOn)return;const r=nc.getBoundingClientRect();nx.clearRect(0,0,r.width,r.height);for(const p of dots){if(p.d>0){p.d-=.01;continue}p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06;const pulse=1+.12*Math.sin(t/300+p.tx/30);nx.fillStyle=p.c;nx.globalAlpha=.95;heartPath(nx,p.x,p.y-p.s/2,p.s*pulse)}}
+
+/* abertura */
+function type(el,txt,ms,done){let i=0;const tk=()=>{el.textContent=txt.slice(0,++i);i<txt.length?setTimeout(tk,ms):done&&done()};reduce?(el.textContent=txt,done&&done()):tk()}
+$('go').addEventListener('click',()=>{$('gate').classList.add('out');burst(innerWidth/2,innerHeight/2,60,'heart');
+setTimeout(()=>type($('t1'),'Hoje é dia 28. E hoje faz…',60,()=>{document.fonts.ready.then(()=>{setupNum();numOn=true;setTimeout(()=>{$('h1').classList.add('on');$('down').classList.add('on');burst(innerWidth/2,innerHeight*.45,120,'conf')},1800)})}),700)});
+
+/* contador */
+$('facts').innerHTML=[`${months} meses`,`${yrs} anos e ${rem} ${rem===1?'mês':'meses'}`,`${months} dias 28 comemorados`].map(s=>`<span>${s}</span>`).join('');
+const pad=n=>String(n).padStart(2,'0');
+setInterval(function tick(){let d=Math.max(0,Date.now()-start)/1000;const D=Math.floor(d/86400);d-=D*86400;const Hh=Math.floor(d/3600);d-=Hh*3600;const M=Math.floor(d/60);$('cd').textContent=D.toLocaleString('pt-BR');$('ch').textContent=pad(Hh);$('cm').textContent=pad(M);$('cs').textContent=pad(Math.floor(d-M*60));return tick}(),1000);
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);if(e.target.id==='paper')startLetter();if(e.target.id==='big')setTimeout(()=>{for(let i=0;i<5;i++)setTimeout(firework,i*450)},600)}},{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const road=$('road'),fillr=$('fillr');
+addEventListener('scroll',()=>{const r=road.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));fillr.style.height=p*100+'%'},{passive:true});
+
+/* carta que se escreve */
+const carta=`Meu amor,
+
+Hoje é mais um dia 28. Já são ${months} meses desde que você disse sim, e eu ainda sinto o mesmo frio na barriga do começo.
+
+A gente passou por fase em que quase não conseguia se ver, entrou num curso só pra ficar junto, fugiu de madrugada só pra ganhar mais uns minutos. A gente sempre deu um jeito de chegar um no outro.
+
+Você é minha parceira em tudo. Sempre quer o meu bem, sempre está do meu lado, e ainda é a mulher mais linda que eu já vi.
+
+Obrigado por cada um desses dias. Eu te escolheria de novo em todos eles.
+
+Feliz ${months} meses, Letícia.
+Eu te amo.
+
+André ♥`;
+let lt=null,li=0,started=false;const L=$('letter');
+function render(){L.innerHTML='';L.append(document.createTextNode(carta.slice(0,li)));if(li<carta.length){const c=document.createElement('span');c.className='cur';L.append(c)}}
+function startLetter(){if(started)return;started=true;if(reduce){li=carta.length;render();return}
+lt=setInterval(()=>{li++;render();if(li>=carta.length){clearInterval(lt);$('skip').style.display='none'}},38)}
+$('skip').addEventListener('click',()=>{started=true;clearInterval(lt);li=carta.length;render();$('skip').style.display='none'});
+
+/* raspadinha */
+const sc=$('scc'),sg=sc.getContext('2d');let scratched=false,down=false;
+function setupScr(){const r=sc.getBoundingClientRect();sc.width=r.width;sc.height=r.height;const g=sg.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#d9c2a0');g.addColorStop(.5,'#fff1cf');g.addColorStop(1,'#c9a873');sg.fillStyle=g;sg.fillRect(0,0,r.width,r.height);sg.fillStyle='#7a5a2e';sg.font='700 30px Caveat, cursive';sg.textAlign='center';sg.fillText('raspa aqui ♥',r.width/2,r.height/2+10);sg.globalCompositeOperation='destination-out'}
+document.fonts.ready.then(setupScr);
+const sp=e=>{const r=sc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+sc.addEventListener('pointerdown',e=>{down=true;sc.setPointerCapture(e.pointerId);scr(e)});
+sc.addEventListener('pointerup',()=>{down=false;check()});
+sc.addEventListener('pointermove',e=>{if(down)scr(e)});
+function scr(e){const[x,y]=sp(e);sg.beginPath();sg.arc(x,y,24,0,7);sg.fill()}
+function check(){if(scratched)return;const d=sg.getImageData(0,0,sc.width,sc.height).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)c++;if(c/(d.length/64)>.45){scratched=true;sc.style.opacity=0;sc.style.pointerEvents='none';const r=sc.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,80,'heart')}}
+
+/* vela */
+const cake=$('cake');
+const blow=()=>{if(cake.classList.contains('off'))return;cake.classList.add('off');const r=cake.getBoundingClientRect();burst(r.left+r.width/2,r.top,140,'conf');setTimeout(()=>{$('wish').textContent='Pedido feito. O meu já se realizou: você.'},700)};
+cake.addEventListener('click',blow);
+cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+
+/* fogos finais */
+$('fogos').addEventListener('click',()=>{for(let i=0;i<8;i++)setTimeout(firework,i*300)});
+}
+</script>
+</body>
+</html>
